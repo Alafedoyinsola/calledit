@@ -1,0 +1,8 @@
+node_modules/
+.env
+.calledit-secrets.json
+artifacts/
+cache/
+types/
+coverage/
+ignition/deployments/chain-31337/

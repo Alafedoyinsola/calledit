@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>CalledIt · Say it now. Prove it later.</title>
+<meta name="description" content="Seal a prediction as a hash today, reveal it later, and let QoreChain prove you said it first. Post-quantum protected." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="hero">
+  <nav>
+    <span class="brand"><span class="mark" aria-hidden="true"></span>CalledIt</span>
+    <span class="net"><span class="dot" id="net-dot"></span><span id="net-label">QoreChain testnet</span></span>
+  </nav>
+  <h1>Say it now.<br /><em>Prove it later.</em></h1>
+  <p class="lede">
+    Seal a prediction as a hash today. Nobody can read it, and you can't quietly change it.
+    When it unlocks, you reveal the text and anyone can check it matches what you sealed, and when you sealed it.
+    Every write comes from an account protected by a post-quantum ML-DSA-87 key, so a stolen classical key can't forge your calls.
+  </p>
+  <div class="stats" aria-live="polite">
+    <div><b id="s-total">–</b><span>predictions</span></div>
+    <div><b id="s-sealed">–</b><span>still sealed</span></div>
+    <div><b id="s-revealed">–</b><span>revealed &amp; verified</span></div>
+    <div><b id="s-witness">–</b><span>witness signatures</span></div>
+  </div>
+</header>
+
+<main>
+  <section class="how" aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <ol>
+      <li><span class="n">1</span><h3>Seal</h3><p>Your computer mixes your prediction with a random 32-byte salt and your address, then hashes it. Only the hash, a public topic and an unlock time go on chain.</p></li>
+      <li><span class="n">2</span><h3>Witness</h3><p>Others can sign as witnesses while it's sealed. That makes it costly to seal ten contradicting guesses and reveal only the lucky one.</p></li>
+      <li><span class="n">3</span><h3>Reveal</h3><p>After the unlock time you publish the text and salt. The contract re-hashes them and refuses anything that doesn't match, and this page re-checks it again in your browser.</p></li>
+    </ol>
+    <p class="pq"><span class="tag">Post-quantum</span> QoreChain admits an EVM transaction only through an authorisation window opened with a <b>hybrid</b> secp256k1 + ML-DSA-87 (FIPS 204) signature. Your sealed calls stay yours even after Q-Day.</p>
+  </section>
+
+  <section aria-labelledby="feed-h">
+    <div class="feed-head">
+      <h2 id="feed-h">The ledger</h2>
+      <div class="filters" role="tablist">
+        <button class="on" data-f="all" role="tab" aria-selected="true">All</button>
+        <button data-f="sealed" role="tab">Sealed</button>
+        <button data-f="revealed" role="tab">Revealed</button>
+        <button data-f="lapsed" role="tab">Unrevealed</button>
+      </div>
+    </div>
+    <p id="notice" class="notice" hidden></p>
+    <div id="feed" class="feed"><div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div></div>
+  </section>
+
+  <section class="verify" id="verify" aria-labelledby="ver-h">
+    <h2 id="ver-h">Don't trust us. Check the hash.</h2>
+    <p>Paste any revealed prediction, or press <i>Re-check</i> on a card. The hash is computed right here, with no server involved.</p>
+    <form id="vform" autocomplete="off">
+      <label>Author address<input name="author" placeholder="0x…" spellcheck="false" required /></label>
+      <label>Prediction text<textarea name="text" rows="2" maxlength="280" required></textarea></label>
+      <label>Salt<input name="salt" placeholder="0x… (32 bytes)" spellcheck="false" required /></label>
+      <label>Sealed commitment<input name="commitment" placeholder="0x…" spellcheck="false" required /></label>
+      <button type="submit">Compute keccak256(author, text, salt)</button>
+    </form>
+    <output id="vout" class="vout" aria-live="polite"></output>
+  </section>
+
+  <section class="make" aria-labelledby="make-h">
+    <h2 id="make-h">Make your own call</h2>
+    <pre><code><span class="c"># one-time: register your post-quantum key and open an EVM window</span>
+pnpm window register
+pnpm window open
+
+<span class="c"># seal: only the hash leaves your computer</span>
+pnpm seal --topic "QOR price, 31 Dec 2026" --text "QOR ends the year above 1 USD" --in 30d
+
+<span class="c"># later</span>
+pnpm reveal</code></pre>
+  </section>
+</main>
+
+<footer>
+  <span>CalledIt · MIT · built for <a href="https://build.qorechain.io" rel="noopener">Build Before Q-Day</a></span>
+  <span id="contract-link"></span>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

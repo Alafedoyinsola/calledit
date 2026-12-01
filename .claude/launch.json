@@ -1,0 +1,6 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "calledit-web", "runtimeExecutable": "node", "runtimeArgs": ["scripts/web.mjs", "--serve-only"], "port": 5173 }
+  ]
+}
