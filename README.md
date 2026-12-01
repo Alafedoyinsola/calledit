@@ -93,8 +93,9 @@ pnpm deploy:testnet
 
 # 4. make calls
 pnpm seal --topic "QOR price, 31 Dec 2026" --text "QOR ends the year above 1 USD" --in 30d
-pnpm witness --id 0         # from another account
-pnpm list
+pnpm send --to 0x... --amount 2   # fund a second account to act as a witness
+pnpm witness --id 0         # from that other account
+pnpm ledger
 pnpm reveal                 # reveals every saved prediction that has unlocked
 
 # 5. the web page
@@ -112,11 +113,29 @@ pnpm proof <hash>
 | --- | --- |
 | Network | QoreChain testnet `qorechain-diana`, EVM chain id 9800 |
 | Deployer / author account | `qor1jnujszyhm98zws40a4tfgkfl4ufeeqez4l6606` (`0x94F9280897D94e2742aFeD5694593FaF139c8322`) |
-| CalledIt contract | _filled after deploy_ |
-| ML-DSA-87 key registration tx | _filled after deploy_ |
-| Hybrid-signed window open tx | _filled after deploy_ |
-| Deploy tx | _filled after deploy_ |
-| Example seal / reveal | _filled after deploy_ |
+| **CalledIt contract** | `0xf80d18540d251432C2e3850Fb475B11AaF79B38e` |
+| ML-DSA-87 key registration (native, classical-signed once by design) | `8EBC626F1F6F46BA9A864FA44A80438C069EB73FFE880438E1826B209F194575` |
+| **Hybrid-signed window open** (secp256k1 + ML-DSA-87) | `8E0776B9EAC5BA192272E7FC2371F000611548785DD0C8077250AA117CA6CA5E` |
+| Deploy (EVM, admitted by the window) | `0xaa135463a93ec201fca77dc7a2ae6a063a57ea0abda5c267029ec72419fcbeef` |
+| Seal #0 · projects at the deadline (unlocked, awaiting reveal) | `0xb702ea3e8ae030d09d39437626c2837c4c86c518b6249ea3c582aac4b594da01` |
+| Seal #1 · this demo | `0x3e88c6500398ad7068b8d448f81bd147ed3625c08ecc9edf7ba7eaf12a581b01` |
+| **Reveal #1** (hash matched on chain) | `0xc78ba2e69c5935acdfdb9ad62e0a67fc18ddb4c48a642ae6c132dfdd85491998` |
+| Seal #2 · Protocol Builders winner (unlocks 16 Dec 2026) | `0x3088b4ea521f6b6914e58f1fcf7e807f5114fa775240346ec6381940ebc1854e` |
+| Seal #3 · PQ signatures on a top-20 L1 (unlocks 31 Dec 2027) | `0xcd82be945fd8e7e589bee5a37c68d0e7fb92d71d3f0d46bc5ac5812e416a34c2` |
+| Witness account (own ML-DSA-87 key) | `qor1rgurh5vhxqh3tdsljqnl69m06dyzd869946xj8` (`0x1A383bD197302F15B61f9027FD176FD348269F45`) |
+| Witness key registration / hybrid window open | `CFB217DC04CEE49365FCC6D9E90DD390DDE54905BFE3617C05F894256E0AE4D4` / `E245384D91C032CFB8CBAB628FBC9A86CCCAA9535F4FED12DB236AF9A4181CE9` |
+| Witness #2 / #3 | `0x769320d5ca3589ac0d374061e6511f620efb84f20890f20b19c912c647a70a19` / `0xd2dfb5d91762092c05cb4e6b2d2184dfd33f49b6c9301152df77ea55c2588f50` |
+
+`pnpm proof 8E0776B9EAC5BA192272E7FC2371F000611548785DD0C8077250AA117CA6CA5E` prints:
+
+```
+code      0 (success)
+ML-DSA-87 signature  4627 bytes
+pqc_hybrid_verify:
+  address = qor1jnujszyhm98zws40a4tfgkfl4ufeeqez4l6606
+  algorithm_id = dilithium5
+  status = verified
+```
 
 Check any of the native transactions yourself:
 

@@ -13,10 +13,11 @@
     "seal": "tsx --env-file=.env scripts/seal.ts",
     "reveal": "tsx --env-file=.env scripts/reveal.ts",
     "witness": "tsx --env-file=.env scripts/witness.ts",
-    "list": "tsx scripts/list.ts",
     "proof": "tsx scripts/proof.ts",
     "web": "node scripts/web.mjs",
-    "seed:local": "tsx scripts/seed-local.ts"
+    "seed:local": "tsx scripts/seed-local.ts",
+    "send": "tsx --env-file=.env scripts/send.ts",
+    "ledger": "tsx scripts/list.ts"
   },
   "dependencies": {
     "@cosmjs/stargate": "^0.39.0",

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>CalledIt cover</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../web/style.css" />
+<style>
+  /* 1600 x 900 cover: real cards from the testnet ledger, snapshot of 1 Dec 2026 */
+  body { width: 1600px; height: 900px; overflow: hidden; display: grid; grid-template-columns: 1fr 560px; gap: 72px; padding: 84px 96px; }
+  .left { display: flex; flex-direction: column; justify-content: center; }
+  .left h1 { font-size: 104px; line-height: 1; }
+  .left h1 em { font-style: italic; color: var(--amber); font-weight: 500; }
+  .left p { color: #c9c8c2; font-size: 24px; line-height: 1.5; margin: 30px 0 34px; max-width: 640px; }
+  .badges { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+  .badges span { font: 600 15px var(--mono); padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+  .badges .b-pq { color: var(--violet); border-color: var(--violet); }
+  .brand { position: absolute; top: 40px; left: 96px; }
+  .right { display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .card { transform: none !important; }
+  .card h3 { font-size: 1.35rem; }
+</style>
+</head>
+<body>
+  <span class="brand"><span class="mark"></span>CalledIt</span>
+  <div class="left">
+    <h1>Say it now.<br /><em>Prove it later.</em></h1>
+    <p>Sealed predictions on QoreChain. Commit a hash today, reveal it after unlock, and let anyone re-check it in their browser.</p>
+    <div class="badges"><span class="b-pq">ML-DSA-87 hybrid signed</span><span>commit–reveal</span><span>witnesses</span><span>QoreChain testnet</span></div>
+  </div>
+  <div class="right">
+    <article class="card sealed">
+      <header><span class="id">#2</span><span class="chip sealed">Sealed</span></header>
+      <h3>Build Before Q-Day: Protocol Builders winner</h3>
+      <div class="sealed-box"><span class="lock"></span><span class="cd">15d 02h 27m</span><span class="cd-l">until reveal</span></div>
+      <dl><div><dt>Called</dt><dd>15 days ahead</dd></div><div><dt>Witnesses</dt><dd>1</dd></div></dl>
+    </article>
+    <article class="card revealed">
+      <header><span class="id">#1</span><span class="chip revealed">Called it</span></header>
+      <h3>This demo, in two minutes</h3>
+      <blockquote>“This reveal lands and the page shows it re-checked in the browser”</blockquote>
+      <div class="check ok">✓ Hash re-checked in your browser</div>
+    </article>
+  </div>
+</body>
+</html>

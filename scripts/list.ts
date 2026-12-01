@@ -1,4 +1,4 @@
-/** pnpm list   show the latest predictions straight from the chain */
+/** pnpm ledger   show the latest predictions straight from the chain */
 import { createPublicClient, http } from "viem";
 import { abi, contractAddress, qorechainTestnet, run } from "./lib.js";
 
