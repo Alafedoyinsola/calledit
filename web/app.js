@@ -34,6 +34,17 @@ function lead(p) {
   return `${Math.round(sec / 60)} min ahead`;
 }
 
+/** Author's post-quantum key status, as answered on chain by CalledItLens -> pqcKeyStatus precompile. */
+let pqStatus = new Map();
+function pqBadge(p) {
+  const s = pqStatus.get(String(p.id));
+  if (!s) return "";
+  const ok = s.registered && s.possessionProven && s.algorithmId === 1;
+  return ok
+    ? `<div class="pq-badge ok" title="pqcKeyStatus precompile: registered ML-DSA-87 key (${s.pubkeyLength} bytes), proof of possession verified">🛡 Author PQ-protected · ML-DSA-87 key proven on chain</div>`
+    : `<div class="pq-badge no" title="pqcKeyStatus precompile: no proven ML-DSA-87 key">Author has no proven ML-DSA-87 key</div>`;
+}
+
 function card(p) {
   const st = state(p);
   const verified = st === "revealed" && p.salt !== ZERO32 && commitmentOf(p.author, p.text, p.salt) === p.commitment;
@@ -48,6 +59,7 @@ function card(p) {
     <header><span class="id">#${p.id}</span><span class="chip ${st}">${{ sealed: "Sealed", revealed: "Called it", lapsed: "Awaiting reveal" }[st]}</span></header>
     <h3>${esc(p.topic)}</h3>
     ${body}
+    ${pqBadge(p)}
     <dl>
       <div><dt>Author</dt><dd><a href="${EXPLORER}" title="${p.author}" class="mono">${short(p.author)}</a></dd></div>
       <div><dt>Sealed</dt><dd>${fmtDate(p.sealedAt)}</dd></div>
@@ -103,6 +115,15 @@ async function load() {
     const [page, ids] = await client.readContract({ address, abi: cfg.abi, functionName: "latest", args: [0n, 100n] });
     items = page.map((p, i) => ({ ...p, id: ids[i] }));
     render();
+    if (cfg.lensAddress && cfg.lensAbi && items.length) {
+      try {
+        const rows = await client.readContract({ address: cfg.lensAddress, abi: cfg.lensAbi, functionName: "authors", args: [0n, BigInt(items.length)] });
+        pqStatus = new Map(rows.map((r) => [String(r.id), { ...r, pubkeyLength: Number(r.pubkeyLength) }]));
+        render();
+      } catch (e) {
+        console.warn("lens read failed", e);
+      }
+    }
   } catch (e) {
     console.error(e);
     notice("Could not reach the QoreChain testnet RPC. Retrying in 15 s.");

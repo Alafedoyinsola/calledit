@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-32c5cf8f48d1110da1ed7299218eb8e333c683ec",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.23.0"
+  },
+  "userSourceNameMap": {
+    "contracts/CalledItLens.sol": "project/contracts/CalledItLens.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/CalledItLens.sol": {
+        "content": "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/// @dev QoreChain's built-in PQC precompiles (see the Workshop 2 docs).\ninterface IQorePQC {\n    function pqcKeyStatus(address account)\n        external\n        view\n        returns (bool registered, uint8 algorithmId, bytes memory pubkey, bool possessionProven);\n}\n\ninterface ICalledIt {\n    struct Prediction {\n        address author;\n        uint64 sealedAt;\n        uint64 unlockAt;\n        uint64 revealedAt;\n        uint32 witnesses;\n        bytes32 commitment;\n        string topic;\n        string text;\n        bytes32 salt;\n    }\n\n    function count() external view returns (uint256);\n    function get(uint256 id) external view returns (Prediction memory);\n}\n\n/// @title CalledItLens - on-chain proof that each author is post-quantum protected\n/// @notice Reads a CalledIt prediction and asks QoreChain's pqcKeyStatus precompile\n///         whether its author has a registered ML-DSA-87 key with proof of possession.\n///         Front ends show the answer as a badge, so nobody has to trust the page:\n///         the chain itself vouches that the author's account can't be driven by a\n///         classical key alone.\ncontract CalledItLens {\n    /// @notice pqcKeyStatus precompile on QoreChain.\n    IQorePQC public constant PQC_KEYS = IQorePQC(0x0000000000000000000000000000000000000a02);\n    /// @notice Algorithm id the chain reports for ML-DSA-87 (Dilithium-5).\n    uint8 public constant ML_DSA_87 = 1;\n\n    ICalledIt public immutable calledIt;\n\n    struct AuthorStatus {\n        uint256 id;\n        address author;\n        bool registered;\n        uint8 algorithmId;\n        bool possessionProven;\n        uint256 pubkeyLength;\n    }\n\n    constructor(ICalledIt calledIt_) {\n        calledIt = calledIt_;\n    }\n\n    /// @notice PQC key status of any account, straight from the precompile.\n    function keyStatus(address account) public view returns (bool registered, uint8 algorithmId, bool possessionProven, uint256 pubkeyLength) {\n        (bool reg, uint8 alg, bytes memory pk, bool proven) = PQC_KEYS.pqcKeyStatus(account);\n        return (reg, alg, proven, pk.length);\n    }\n\n    /// @notice True when the account has a registered ML-DSA-87 key whose possession was proven.\n    function isPqProtected(address account) public view returns (bool) {\n        (bool reg, uint8 alg, bool proven, ) = keyStatus(account);\n        return reg && proven && alg == ML_DSA_87;\n    }\n\n    /// @notice Key status of the authors of predictions [from, from + n), clipped to the ledger size.\n    function authors(uint256 from, uint256 n) external view returns (AuthorStatus[] memory out) {\n        uint256 total = calledIt.count();\n        if (from >= total) return new AuthorStatus[](0);\n        uint256 size = total - from < n ? total - from : n;\n        out = new AuthorStatus[](size);\n        for (uint256 i = 0; i < size; i++) {\n            address a = calledIt.get(from + i).author;\n            (bool reg, uint8 alg, bool proven, uint256 len) = keyStatus(a);\n            out[i] = AuthorStatus(from + i, a, reg, alg, proven, len);\n        }\n    }\n}\n"
+      }
+    }
+  }
+}

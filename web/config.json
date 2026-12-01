@@ -495,5 +495,167 @@
       "stateMutability": "nonpayable",
       "type": "function"
     }
+  ],
+  "lensAddress": "0xD13d53A8CEF28edE95a109e8a912026dB5d4c690",
+  "lensAbi": [
+    {
+      "inputs": [
+        {
+          "internalType": "contract ICalledIt",
+          "name": "calledIt_",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [],
+      "name": "ML_DSA_87",
+      "outputs": [
+        {
+          "internalType": "uint8",
+          "name": "",
+          "type": "uint8"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "PQC_KEYS",
+      "outputs": [
+        {
+          "internalType": "contract IQorePQC",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "from",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "n",
+          "type": "uint256"
+        }
+      ],
+      "name": "authors",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "id",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "author",
+              "type": "address"
+            },
+            {
+              "internalType": "bool",
+              "name": "registered",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint8",
+              "name": "algorithmId",
+              "type": "uint8"
+            },
+            {
+              "internalType": "bool",
+              "name": "possessionProven",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint256",
+              "name": "pubkeyLength",
+              "type": "uint256"
+            }
+          ],
+          "internalType": "struct CalledItLens.AuthorStatus[]",
+          "name": "out",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "calledIt",
+      "outputs": [
+        {
+          "internalType": "contract ICalledIt",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "isPqProtected",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "keyStatus",
+      "outputs": [
+        {
+          "internalType": "bool",
+          "name": "registered",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint8",
+          "name": "algorithmId",
+          "type": "uint8"
+        },
+        {
+          "internalType": "bool",
+          "name": "possessionProven",
+          "type": "bool"
+        },
+        {
+          "internalType": "uint256",
+          "name": "pubkeyLength",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
   ]
 }

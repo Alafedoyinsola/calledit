@@ -11,7 +11,18 @@ if (existsSync(artifact) && !process.argv.includes("--serve-only")) {
   const address =
     process.env.CALLEDIT_ADDRESS ??
     (existsSync(deployed) ? JSON.parse(readFileSync(deployed, "utf8"))["CalledItModule#CalledIt"] : null);
-  const config = { address, chainId: Number(process.env.CALLEDIT_CHAIN_ID ?? 9800), rpc: process.env.CALLEDIT_RPC ?? "https://evm-testnet.qore.host", abi: JSON.parse(readFileSync(artifact, "utf8")).abi };
+  const lensArtifact = "artifacts/contracts/CalledItLens.sol/CalledItLens.json";
+  const lensAddress =
+    process.env.CALLEDIT_LENS_ADDRESS ??
+    (existsSync(deployed) ? JSON.parse(readFileSync(deployed, "utf8"))["CalledItLensModule#CalledItLens"] ?? null : null);
+  const config = {
+    address,
+    chainId: Number(process.env.CALLEDIT_CHAIN_ID ?? 9800),
+    rpc: process.env.CALLEDIT_RPC ?? "https://evm-testnet.qore.host",
+    abi: JSON.parse(readFileSync(artifact, "utf8")).abi,
+    lensAddress,
+    lensAbi: existsSync(lensArtifact) ? JSON.parse(readFileSync(lensArtifact, "utf8")).abi : null,
+  };
   writeFileSync(join(ROOT, "config.json"), JSON.stringify(config, null, 2) + "\n");
   console.log(`web/config.json written (address: ${address ?? "not deployed yet"})`);
 }

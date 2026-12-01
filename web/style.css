@@ -128,3 +128,8 @@ body > footer { display: flex; justify-content: space-between; flex-wrap: wrap; 
   nav { padding-bottom: 36px; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* post-quantum author badge (from CalledItLens -> pqcKeyStatus precompile) */
+.pq-badge { font: 500 0.78rem var(--mono); padding: 6px 10px; border-radius: 8px; align-self: flex-start; }
+.pq-badge.ok { color: var(--violet); background: rgba(169, 155, 255, 0.1); border: 1px solid rgba(169, 155, 255, 0.35); }
+.pq-badge.no { color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); }

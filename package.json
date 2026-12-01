@@ -18,7 +18,8 @@
     "seed:local": "tsx scripts/seed-local.ts",
     "send": "tsx --env-file=.env scripts/send.ts",
     "ledger": "tsx scripts/list.ts",
-    "native-send": "tsx --env-file=.env scripts/native-send.ts"
+    "native-send": "tsx --env-file=.env scripts/native-send.ts",
+    "deploy:lens": "hardhat ignition deploy ignition/modules/CalledItLens.ts --network qorechainTestnet --build-profile production"
   },
   "dependencies": {
     "@cosmjs/stargate": "^0.39.0",
