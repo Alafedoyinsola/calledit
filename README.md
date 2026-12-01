@@ -10,7 +10,9 @@ Built for [Build Before Q-Day](https://build.qorechain.io), the QoreChain Develo
 
 **▶ [Watch the demo (2:48)](https://youtu.be/NiiTWR24dTY)**: a live seal and reveal on the QoreChain testnet, the in-browser hash check, and the hybrid ML-DSA-87 proof.
 
-> Fest page: [build.qorechain.io/p/calledit](https://build.qorechain.io/p/calledit) · Demo video: [youtu.be/NiiTWR24dTY](https://youtu.be/NiiTWR24dTY) · Live contract: see [On-chain evidence](#on-chain-evidence)
+**🌐 [Try the live app](https://alafedoyinsola.github.io/calledit/)**: no install. It reads the testnet ledger directly, re-checks every reveal in your browser, and shows each author's on-chain ML-DSA-87 key status.
+
+> Fest page: [build.qorechain.io/p/calledit](https://build.qorechain.io/p/calledit) · Demo video: [youtu.be/NiiTWR24dTY](https://youtu.be/NiiTWR24dTY) · Live app: [alafedoyinsola.github.io/calledit](https://alafedoyinsola.github.io/calledit/) · Contracts: see [On-chain evidence](#on-chain-evidence)
 
 ---
 
@@ -39,6 +41,7 @@ On QoreChain, an EVM transaction is admitted only through an **authorisation win
 | Stealing authorship of a revealed call | The author's address is inside the commitment; only the author may reveal (`NotAuthor`) |
 | Sealing many contradicting calls, revealing one | All seals are public with author and topic; unrevealed ones stay visible; witnesses vouch only for specific seals |
 | Forging transactions with a stolen ECDSA key (Q-Day) | EVM transactions need a window opened with a hybrid secp256k1 + ML-DSA-87 signature |
+| Trusting a page that says an author is PQ-protected | `CalledItLens` asks the chain's `pqcKeyStatus` precompile (`0x…0a02`) directly: registered key, algorithm ML-DSA-87, proof of possession |
 | A front end lying about verification | The page recomputes `keccak256(abi.encode(author, text, salt))` locally; the checker works on pasted values too |
 
 **Limits:** the salt and text live in `.calledit-secrets.json` on the author's machine until reveal, so if that file is lost the prediction can never be revealed. The block timestamp is the clock, which validators can skew by a few seconds. Topics are public by design.
@@ -72,13 +75,25 @@ Every arrow into the chain is an EVM transaction admitted by a window that was o
 
 Custom errors (`StillSealed`, `CommitmentMismatch`, `NotAuthor`, …) keep failures cheap and readable.
 
+### Contract: [`contracts/CalledItLens.sol`](contracts/CalledItLens.sol), with on-chain post-quantum proof for every author
+
+A read-only companion that calls QoreChain's **`pqcKeyStatus` precompile** at `0x0000000000000000000000000000000000000a02`, so the chain itself vouches for each author. The web app shows the answer as a badge on every card.
+
+| Function | What it does |
+| --- | --- |
+| `keyStatus(account)` | `registered`, `algorithmId` (1 = ML-DSA-87), `possessionProven`, public-key length (2,592 bytes for ML-DSA-87) |
+| `isPqProtected(account)` | True only for a registered ML-DSA-87 key whose possession was proven |
+| `authors(from, n)` | Key status of the authors of a range of predictions, clipped to the ledger |
+
+Tested with a mock precompile installed at `0x…0a02` via `hardhat_setCode` (`test/CalledItLens.ts`).
+
 ## Run it
 
 Requires Node.js 22+ and pnpm.
 
 ```sh
 pnpm install
-pnpm test            # 11 tests on Hardhat's simulated chain
+pnpm test            # 14 tests on Hardhat's simulated chain
 ```
 
 ### Use it on the QoreChain testnet
@@ -129,6 +144,13 @@ pnpm proof <hash>
 | Witness account (own ML-DSA-87 key) | `qor1rgurh5vhxqh3tdsljqnl69m06dyzd869946xj8` (`0x1A383bD197302F15B61f9027FD176FD348269F45`) |
 | Witness key registration / hybrid window open | `CFB217DC04CEE49365FCC6D9E90DD390DDE54905BFE3617C05F894256E0AE4D4` / `E245384D91C032CFB8CBAB628FBC9A86CCCAA9535F4FED12DB236AF9A4181CE9` |
 | Witness #2 / #3 | `0x769320d5ca3589ac0d374061e6511f620efb84f20890f20b19c912c647a70a19` / `0xd2dfb5d91762092c05cb4e6b2d2184dfd33f49b6c9301152df77ea55c2588f50` |
+| Seal #4 · live demo for the judges (89 s lock) | `0xea0ec2eaddddf929aa3a7f3fe713658d643845505f1f0f037799437c26ac0019` |
+| **Reveal #4** | `0x90a09b5096523468f42c2fe5d4c7c5de9c2231b30b1528a1acfecc7c375b37d3` |
+| **CalledItLens contract** (calls `pqcKeyStatus`) | `0xD13d53A8CEF28edE95a109e8a912026dB5d4c690`, deploy `0xbd984f90e71f9b1d31696572361f4659cf7102652774d18b6709cbb519c87c6f` |
+| ML-KEM-1024 QoreSeal key registration (hybrid) | `2D1FAE2895B27C5E73691EA0BE125825834F89A807F10B8F4F52265EA72D6A0C` |
+| Native AMM swap, pool 1 (hybrid) | `5C7CA0ECB753CBC40D273433BAFCD8AFC41063D69E12AE40C3A9332423E5663A` |
+
+Live lens output (`authors(0, 10)`): every author reports `registered=true alg=1 proven=true pk=2592`, and an unregistered address reports `false`.
 
 `pnpm proof 8E0776B9EAC5BA192272E7FC2371F000611548785DD0C8077250AA117CA6CA5E` prints:
 
@@ -153,10 +175,14 @@ or search the hash on [explore.qore.network](https://explore.qore.network) (Test
 
 ```
 contracts/CalledIt.sol         the contract
-test/CalledIt.ts               11 tests (node:test + Hardhat viem assertions)
-ignition/modules/CalledIt.ts   deploy module
+contracts/CalledItLens.sol     on-chain ML-DSA-87 key status of authors (pqcKeyStatus precompile)
+contracts/test/MockPqcKeys.sol test double for the precompile
+test/                          14 tests (node:test + Hardhat viem assertions)
+ignition/modules/              deploy modules (CalledIt, CalledItLens)
 scripts/window.ts              register the ML-DSA-87 key, open the EVM window (from the template)
 scripts/seal.ts, reveal.ts, witness.ts, list.ts, proof.ts   command-line tools
+scripts/native-send.ts, ship-weeks.ts   hybrid-signed native messages (bank send, ML-KEM key, AMM swap)
+.github/workflows/pages.yml    publishes web/ as the live app
 scripts/web.mjs                writes web/config.json and serves web/
 web/                           static front end (no build step; viem from esm.sh)
 ```
