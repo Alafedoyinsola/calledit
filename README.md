@@ -1,12 +1,14 @@
 # CalledIt: say it now, prove it later
 
+[![Built on QoreChain](https://build.qorechain.io/badge/calledit.svg)](https://build.qorechain.io/p/calledit)
+
 **Seal a prediction as a hash today. Reveal it when it unlocks. QoreChain proves you said it first, and post-quantum signatures keep anyone else from saying it for you.**
 
 Built for [Build Before Q-Day](https://build.qorechain.io), the QoreChain Developer Fest, in the **Quantum Pass** category.
 
 ![CalledIt web app](docs/cover.png)
 
-> Demo video: _link added before submission_ · Live contract: see [On-chain evidence](#on-chain-evidence)
+> Fest page: [build.qorechain.io/p/calledit](https://build.qorechain.io/p/calledit) · Demo video: _link added before submission_ · Live contract: see [On-chain evidence](#on-chain-evidence)
 
 ---
 
