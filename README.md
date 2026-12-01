@@ -6,7 +6,9 @@
 
 Built for [Build Before Q-Day](https://build.qorechain.io), the QoreChain Developer Fest, in the **Quantum Pass** category.
 
-![CalledIt web app](docs/cover.png)
+[![CalledIt: watch the 2:48 demo](docs/cover.png)](https://youtu.be/NiiTWR24dTY)
+
+**▶ [Watch the demo (2:48)](https://youtu.be/NiiTWR24dTY)**: a live seal and reveal on the QoreChain testnet, the in-browser hash check, and the hybrid ML-DSA-87 proof.
 
 > Fest page: [build.qorechain.io/p/calledit](https://build.qorechain.io/p/calledit) · Demo video: [youtu.be/NiiTWR24dTY](https://youtu.be/NiiTWR24dTY) · Live contract: see [On-chain evidence](#on-chain-evidence)
 
