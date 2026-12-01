@@ -8,7 +8,7 @@ Built for [Build Before Q-Day](https://build.qorechain.io), the QoreChain Develo
 
 ![CalledIt web app](docs/cover.png)
 
-> Fest page: [build.qorechain.io/p/calledit](https://build.qorechain.io/p/calledit) · Demo video: _link added before submission_ · Live contract: see [On-chain evidence](#on-chain-evidence)
+> Fest page: [build.qorechain.io/p/calledit](https://build.qorechain.io/p/calledit) · Demo video: [youtu.be/NiiTWR24dTY](https://youtu.be/NiiTWR24dTY) · Live contract: see [On-chain evidence](#on-chain-evidence)
 
 ---
 
