@@ -7,3 +7,4 @@ types/
 coverage/
 ignition/deployments/chain-31337/
 .env.witness
+.qoreseal-key.json
