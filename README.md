@@ -10,7 +10,7 @@ Built for [Build Before Q-Day](https://build.qorechain.io), the QoreChain Develo
 
 **▶ [Watch the demo (2:48)](https://youtu.be/NiiTWR24dTY)**: a live seal and reveal on the QoreChain testnet, the in-browser hash check, and the hybrid ML-DSA-87 proof.
 
-**🌐 [Try the live app](https://alafedoyinsola.github.io/calledit/)**: no install. It reads the testnet ledger directly, re-checks every reveal in your browser, and shows each author's on-chain ML-DSA-87 key status.
+**🌐 [Try the live app](https://alafedoyinsola.github.io/calledit/)**: no install. It reads the testnet ledger directly, re-checks every reveal in your browser, and shows each author's on-chain ML-DSA-87 key status. Its **"Make your own call"** helper writes your prediction's salt and commitment in the browser and hands you the exact `pnpm seal` command, which refuses to seal if your account's hash differs. Prediction #5 was made this way.
 
 > Fest page: [build.qorechain.io/p/calledit](https://build.qorechain.io/p/calledit) · Demo video: [youtu.be/NiiTWR24dTY](https://youtu.be/NiiTWR24dTY) · Live app: [alafedoyinsola.github.io/calledit](https://alafedoyinsola.github.io/calledit/) · Contracts: see [On-chain evidence](#on-chain-evidence)
 
@@ -112,6 +112,7 @@ pnpm deploy:testnet
 
 # 4. make calls
 pnpm seal --topic "QOR price, 31 Dec 2026" --text "QOR ends the year above 1 USD" --in 30d
+# or: let the live app's helper pick the salt, then paste its command (adds --salt and --commitment)
 pnpm send --to 0x... --amount 2   # fund a second account to act as a witness
 pnpm witness --id 0         # from that other account
 pnpm ledger
@@ -146,6 +147,8 @@ pnpm proof <hash>
 | Witness #2 / #3 | `0x769320d5ca3589ac0d374061e6511f620efb84f20890f20b19c912c647a70a19` / `0xd2dfb5d91762092c05cb4e6b2d2184dfd33f49b6c9301152df77ea55c2588f50` |
 | Seal #4 · live demo for the judges (89 s lock) | `0xea0ec2eaddddf929aa3a7f3fe713658d643845505f1f0f037799437c26ac0019` |
 | **Reveal #4** | `0x90a09b5096523468f42c2fe5d4c7c5de9c2231b30b1528a1acfecc7c375b37d3` |
+| Seal #5 · made with the in-browser helper (salt + commitment from the page) | `0x83c03c2d33ac293458d657ceac881d49e2f3069a87e8dd6d0cabc553bfbd998f` |
+| **Reveal #5** (browser's commitment matched on chain) | `0xb293db0478b8840f8bf758e9d63328c1f4fd92a0164928aa4adbfe35983a705c` |
 | **CalledItLens contract** (calls `pqcKeyStatus`) | `0xD13d53A8CEF28edE95a109e8a912026dB5d4c690`, deploy `0xbd984f90e71f9b1d31696572361f4659cf7102652774d18b6709cbb519c87c6f` |
 | ML-KEM-1024 QoreSeal key registration (hybrid) | `2D1FAE2895B27C5E73691EA0BE125825834F89A807F10B8F4F52265EA72D6A0C` |
 | Native AMM swap, pool 1 (hybrid) | `5C7CA0ECB753CBC40D273433BAFCD8AFC41063D69E12AE40C3A9332423E5663A` |
