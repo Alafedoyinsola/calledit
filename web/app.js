@@ -175,6 +175,54 @@ $("#vform").addEventListener("submit", (e) => {
   out.innerHTML = `<span class="mono">${got}</span><b>${ok ? "✓ Matches the sealed commitment. This is exactly what was sealed." : "✗ Does not match. This text was not what was sealed."}</b>`;
 });
 
+/* ── Make your own call: salt + commitment computed in the browser, nothing is sent anywhere ── */
+const hex = (bytes) => "0x" + [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
+const UNSAFE = /["`$\\]/; // characters that would need shell escaping (and would change the hash if mangled)
+let lastCall = null;
+
+$("#mform").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const f = e.target;
+  const out = $("#mout");
+  const author = f.author.value.trim();
+  const topic = f.topic.value.trim();
+  const text = f.text.value;
+  const err = $("#m-err");
+  const fail = (msg) => {
+    out.hidden = true;
+    err.hidden = false;
+    err.textContent = msg;
+  };
+  err.hidden = true;
+  if (!isAddress(author)) return fail("Enter the 0x address of the account that will seal (pnpm window status shows it).");
+  if (!topic || !text.trim()) return fail("Write a topic and a prediction.");
+  if (UNSAFE.test(topic) || UNSAFE.test(text)) return fail('Please avoid " ` $ and \\ so the command can be pasted into any terminal unchanged.');
+
+  const salt = hex(crypto.getRandomValues(new Uint8Array(32)));
+  const commitment = commitmentOf(author, text, salt);
+  const cmd = `pnpm seal --topic "${topic}" --text "${text}" --in ${f.lock.value} --salt ${salt} --commitment ${commitment}`;
+  lastCall = { author, topic, text, salt, commitment, lock: f.lock.value, createdAt: new Date().toISOString() };
+
+  out.hidden = false;
+  $("#m-commit").textContent = commitment;
+  $("#m-salt").textContent = salt;
+  $("#m-cmd").textContent = cmd;
+});
+
+document.addEventListener("click", async (e) => {
+  if (e.target.id === "m-copy" && lastCall) {
+    await navigator.clipboard.writeText($("#m-cmd").textContent);
+    e.target.textContent = "✓ Copied";
+    setTimeout(() => (e.target.textContent = "⧉ Copy seal command"), 1500);
+  }
+  if (e.target.id === "m-save" && lastCall) {
+    const blob = new Blob([JSON.stringify(lastCall, null, 2)], { type: "application/json" });
+    const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `calledit-${lastCall.commitment.slice(2, 10)}.json` });
+    a.click();
+    URL.revokeObjectURL(a.href);
+  }
+});
+
 load();
 setInterval(tick, 1000);
 setInterval(load, 60000);

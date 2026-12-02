@@ -133,3 +133,26 @@ body > footer { display: flex; justify-content: space-between; flex-wrap: wrap; 
 .pq-badge { font: 500 0.78rem var(--mono); padding: 6px 10px; border-radius: 8px; align-self: flex-start; }
 .pq-badge.ok { color: var(--violet); background: rgba(169, 155, 255, 0.1); border: 1px solid rgba(169, 155, 255, 0.35); }
 .pq-badge.no { color: var(--muted); background: var(--panel-2); border: 1px solid var(--line); }
+
+/* make your own call */
+.make-lede { color: var(--muted); max-width: 760px; margin: 10px 0 22px; }
+.make-lede b { color: var(--ink); }
+.mform { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 3vw, 32px); }
+.mform .wide { grid-column: 1 / -1; }
+select { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; color: var(--ink); padding: 11px 13px; font: 0.92rem var(--sans); text-transform: none; letter-spacing: 0; }
+select:focus { outline: 2px solid var(--amber); outline-offset: 1px; }
+.mform button { align-self: end; justify-self: start; grid-column: auto; }
+.mout { margin-top: 18px; background: var(--panel); border: 1px solid rgba(242, 180, 65, 0.45); border-radius: 20px; padding: clamp(20px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px; }
+.mout[hidden] { display: none; }
+.mrow { display: flex; flex-direction: column; gap: 4px; }
+.mrow span { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.mrow code { color: var(--ink); word-break: break-all; font-size: 0.9rem; }
+.mactions { display: flex; gap: 10px; flex-wrap: wrap; }
+.ghost { background: transparent; color: var(--amber); border: 1px solid rgba(242, 180, 65, 0.55); border-radius: 10px; padding: 10px 16px; font: 600 0.9rem var(--sans); cursor: pointer; }
+.ghost:hover { background: rgba(242, 180, 65, 0.08); }
+.mout pre { margin: 0; white-space: pre-wrap; word-break: break-all; }
+.mnote { color: var(--muted); font-size: 0.9rem; margin: 0; }
+.mnote code, .make-lede code { font-family: var(--mono); color: var(--ink); }
+.setup { margin-top: 18px; color: var(--muted); }
+.setup summary { cursor: pointer; color: var(--ink); font-weight: 500; }
+@media (max-width: 760px) { .mform { grid-template-columns: 1fr; } }

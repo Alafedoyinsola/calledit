@@ -17,8 +17,14 @@ run(async () => {
   const { account, publicClient, walletClient } = clients();
   const address = contractAddress();
   const contractAbi = abi();
-  const salt = toHex(randomBytes(32));
+  // --salt lets the web app's "Make your own call" helper pick the salt in the browser,
+  // so the commitment shown there is exactly the one sealed here.
+  if (a.salt && !/^0x[0-9a-fA-F]{64}$/.test(a.salt)) throw new Error("--salt must be 0x followed by 64 hex characters");
+  const salt = (a.salt as `0x${string}` | undefined) ?? toHex(randomBytes(32));
   const c = commitment(account.address, a.text, salt);
+  if (a.commitment && a.commitment.toLowerCase() !== c.toLowerCase()) {
+    throw new Error(`Commitment mismatch: the web helper computed ${a.commitment} but this account (${account.address}) gives ${c}. Use the same 0x address in the helper as in .env.`);
+  }
 
   console.log(`Sealing "${a.topic}" until ${new Date(unlockAt * 1000).toISOString()}`);
   console.log(`commitment ${c}`);

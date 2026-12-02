@@ -71,15 +71,41 @@
 
   <section class="make" aria-labelledby="make-h">
     <h2 id="make-h">Make your own call</h2>
-    <pre><code><span class="c"># one-time: register your post-quantum key and open an EVM window</span>
-pnpm window register
-pnpm window open
-
-<span class="c"># seal: only the hash leaves your computer</span>
-pnpm seal --topic "QOR price, 31 Dec 2026" --text "QOR ends the year above 1 USD" --in 30d
-
-<span class="c"># later</span>
-pnpm reveal</code></pre>
+    <p class="make-lede">Write a prediction and seal it right here. Your browser picks a random 32-byte salt and computes the commitment. <b>Nothing is sent anywhere</b> until you run the seal command from your own post-quantum-protected account.</p>
+    <form id="mform" class="mform" autocomplete="off">
+      <label>Your address (the account that will seal)<input name="author" placeholder="0x… from pnpm window status" spellcheck="false" required /></label>
+      <label>Topic (public, ≤ 80 characters)<input name="topic" maxlength="80" placeholder="e.g. Winner of the Protocol Builders bounty" required /></label>
+      <label class="wide">Your prediction (stays secret until you reveal, ≤ 280 characters)<textarea name="text" rows="2" maxlength="280" placeholder="e.g. A watchtower-first rollup takes 1st place" required></textarea></label>
+      <label>Unlocks in
+        <select name="lock">
+          <option value="10m">10 minutes</option>
+          <option value="1h">1 hour</option>
+          <option value="1d" selected>1 day</option>
+          <option value="7d">7 days</option>
+          <option value="30d">30 days</option>
+          <option value="365d">1 year</option>
+        </select>
+      </label>
+      <button type="submit">Generate my sealed call</button>
+    </form>
+    <p id="m-err" class="vout bad m-err" hidden role="alert"></p>
+    <div id="mout" class="mout" hidden aria-live="polite">
+      <div class="mrow"><span>Commitment that goes on chain</span><code id="m-commit" class="mono"></code></div>
+      <div class="mrow"><span>Your salt: keep it, you need it to reveal</span><code id="m-salt" class="mono"></code></div>
+      <div class="mactions">
+        <button type="button" id="m-save" class="ghost">⬇ Save my secret (.json)</button>
+        <button type="button" id="m-copy" class="ghost">⧉ Copy seal command</button>
+      </div>
+      <pre><code id="m-cmd"></code></pre>
+      <p class="mnote">Run it from your CalledIt folder after <code>pnpm window open</code>. The command re-computes the hash with your account and refuses to seal if it differs from the one above. When it unlocks, <code>pnpm reveal</code> publishes the text and salt, and this page re-checks them.</p>
+    </div>
+    <details class="setup">
+      <summary>First time? One-time setup</summary>
+      <pre><code><span class="c"># a throwaway testnet account with a post-quantum key</span>
+pnpm window recovery-code   <span class="c"># then fund the qor1 address at dashboard.qorechain.io/faucet</span>
+pnpm window register        <span class="c"># registers your ML-DSA-87 key (once)</span>
+pnpm window open            <span class="c"># hybrid-signed window: admits your EVM transactions</span></code></pre>
+    </details>
   </section>
 </main>
 
