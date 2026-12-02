@@ -6,13 +6,13 @@
 
 Built for [Build Before Q-Day](https://build.qorechain.io), the QoreChain Developer Fest, in the **Quantum Pass** category.
 
-[![CalledIt: watch the 2:48 demo](docs/cover.png)](https://youtu.be/NiiTWR24dTY)
+[![CalledIt: watch the 2:49 demo](docs/cover.png)](https://youtu.be/UbNUB9bEAiU)
 
-**▶ [Watch the demo (2:48)](https://youtu.be/NiiTWR24dTY)**: a live seal and reveal on the QoreChain testnet, the in-browser hash check, and the hybrid ML-DSA-87 proof.
+**▶ [Watch the demo (2:49)](https://youtu.be/UbNUB9bEAiU)**: a live seal and reveal on the QoreChain testnet, the in-browser hash check, and the hybrid ML-DSA-87 proof.
 
 **🌐 [Try the live app](https://alafedoyinsola.github.io/calledit/)**: no install. It reads the testnet ledger directly, re-checks every reveal in your browser, and shows each author's on-chain ML-DSA-87 key status. Its **"Make your own call"** helper writes your prediction's salt and commitment in the browser and hands you the exact `pnpm seal` command, which refuses to seal if your account's hash differs. Prediction #5 was made this way.
 
-> Fest page: [build.qorechain.io/p/calledit](https://build.qorechain.io/p/calledit) · Demo video: [youtu.be/NiiTWR24dTY](https://youtu.be/NiiTWR24dTY) · Live app: [alafedoyinsola.github.io/calledit](https://alafedoyinsola.github.io/calledit/) · Contracts: see [On-chain evidence](#on-chain-evidence)
+> Fest page: [build.qorechain.io/p/calledit](https://build.qorechain.io/p/calledit) · Demo video: [youtu.be/UbNUB9bEAiU](https://youtu.be/UbNUB9bEAiU) · Live app: [alafedoyinsola.github.io/calledit](https://alafedoyinsola.github.io/calledit/) · Contracts: see [On-chain evidence](#on-chain-evidence)
 
 ---
 
